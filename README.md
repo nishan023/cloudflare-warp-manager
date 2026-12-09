@@ -30,7 +30,14 @@ Opening the manager starts the service on demand and opens the WARP app. It does
 | `R` | Refresh status |
 | `Q` | Full stop, then exit |
 
-The dashboard shows the service state, `warp-cli status` while the service is running, and memory lines from Windows `tasklist` for the WARP app, service, CLI, and diagnostic processes.
+The dashboard shows the service state, startup type, tunnel status from `warp-cli`, and a memory panel for the WARP app, service, CLI, and diagnostic processes. Memory is shown in MB with a share bar and a total labeled light, moderate, or heavy.
+
+If box borders look wrong in your console, run with ASCII borders:
+
+```bat
+set WARP_ASCII=1
+Cloudflare_WARP_Manager.bat
+```
 
 ## Full stop
 
@@ -58,10 +65,21 @@ Tags use [semantic versions](https://semver.org/).
 
 | Tag | Meaning |
 | --- | --- |
-| `v1.0.0` | First release. Current script. |
+| `v1.0.0` | First release. |
 | `v1.0.x` | Later fixes that do not change the menu. |
+| `v1.1.0` | Current script. Dashboard, memory panel, and ASCII fallback. |
 | `v1.x.0` | New options or status details, with the same shutdown behavior. |
 | `v2.0.0` | A change that breaks the current menu, keys, or full-stop checks. |
+
+### v1.1.0
+
+Dashboard release. Same menu keys and full-stop checks as `v1.0.0`.
+
+- Boxed status, memory, and controls panels
+- Service, startup type, tunnel, and stop-result rows
+- Per-process memory in MB with a share bar and a total
+- `WARP_ASCII=1` for plain `+ - |` borders if line drawing looks wrong
+- Builds the ESC character at runtime so colors work when the file is saved as UTF-8
 
 ### v1.0.0
 
